@@ -1,6 +1,6 @@
 # Plan: PushbulletSharp na .NET SDK, z pakietami z NuGeta i własnym HttpClient
 
-Status planu: gotowy do review
+Status planu: zakończony
 Tryb: pełny
 Gałąź robocza: `relay/modernizacja-dotnet` · docelowa: `origin/Integration`
 Bazowy SHA: `1320089` (2026-12-23)
@@ -161,9 +161,10 @@ Handoff `STEP{N}` pisze krok poprzedni przy zamykaniu, więc dalsze kroki mają 
 4. [x] **Uwaga o `System.Net.Http` w README.** Wykonany 2026-12-23, handoff: [`STEP4`](modernizacja-dotnet.STEP4.md).
    Zakres: R2-1. Zmiany: jedno zdanie w `README.md` o referencji `System.Net.Http` (D12). Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych (D12). Artefakty: `artifacts/build_step4.txt`, `artifacts/test_step4.txt`, `artifacts/readme_step4.txt`
 
-R. [ ] **Review i podsumowanie.**
+R. [x] **Review i podsumowanie.** Wykonany 2026-12-23.
    Runda 1: [raport](review/review_r1.md), [scenariusze](review/scenarios_r1.md), drzewo: 8af7a060fe3d4085536e0531fce5f97481802149, werdykt: WYMAGA POPRAWEK, decyzje: D10–D11
    Runda 2: [raport](review/review_r2.md), [scenariusze](review/scenarios_r2.md), drzewo: 112de515fe99ce27918e05707bd96170c729f2c1, werdykt: GOTOWE, decyzje: D12
+   Runda 3: [raport](review/review_r3.md), [scenariusze](review/scenarios_r3.md), drzewo: 9ed56fd67283291f5b949c14cece5d43d27cec10, werdykt: GOTOWE, decyzje: brak
 
 <!-- Wpis review pośredniego, w osobnym akapicie po kroku:
 
@@ -177,3 +178,44 @@ Wpis po wykonaniu kroku:
    Zmiany: … Odchylenia: … Skorygowane wartości: … Decyzje: D… Artefakty: `artifacts/*_step{N}.*` -->
 
 <!-- Sekcję „## Podsumowanie” dopisuje skill relay-review po zakończonym review. -->
+
+## Podsumowanie
+
+Zakończony 2026-12-23. Werdykt końcowy: GOTOWE ([runda 3](review/review_r3.md)).
+
+### Zmiany
+
+1. Krok 1: oba projekty SDK-style (`netstandard2.0`, `net8.0`), pakiety z NuGeta (D2), `AesEngine`, konsola poza `.sln` (D5), testy sieciowe pomijane bez `PUSHBULLET_TEST_API_KEY` (D3); usunięte `BouncyCastle.dll` i `packages.config`.
+2. Krok 2: podany `HttpClient` używany we wszystkich 5 miejscach, 429 → `TooManyRequests` (D4), 12 testów offline w `HttpClientTests.cs`, przykład w README.
+3. Krok 3: `PushbulletClient.Create` zamiast publicznego konstruktora z `HttpClient` (D10), S2 także na `net472` (D11).
+4. Krok 4: zdanie w README o referencji do `System.Net.Http` na .NET Framework (D12).
+
+### Cele
+
+| # | Wynik | Przed | Po |
+|---|---|---|---|
+| 1 | osiągnięty | 3 błędy buildu, testy nie startują | 0 błędów i ostrzeżeń, 0 porażek |
+| 2 | osiągnięty | Newtonsoft.Json 9.0.1, DLL w repo | pakiety z D2, brak podatnych, oba pliki usunięte |
+| 3 | osiągnięty, przez `Create` (D10) | 5 miejsc bez możliwości podmiany klienta | każde używa podanego klienta |
+| 4 | osiągnięty | brak testów offline klienta | notatka, lista pushy, 401 i 429 przechodzą bez sieci |
+| 5 | osiągnięty | „400 Bad Request…” | „429 Too Many Requests…” |
+| 6 | osiągnięty | 40 testów łączy się z API | 55 testów: 15 przechodzi, 40 pominiętych |
+
+Publiczne API z bazowego SHA zostało zachowane (M1: `API: ZGODNE`).
+
+### Scenariusze
+
+S1 i S2: `działa`. Wykonane w rundzie 2; potem zmienił się tylko README, więc wyniki są ważne ([runda 3](review/scenarios_r3.md)).
+
+### Odchylenia i znaleziska
+
+- R1-1 (blokujące, [runda 1](review/review_r1.md)): publiczny konstruktor z D7 psuł kompilację na `net472` i `net48` — naprawione w kroku 3.
+- R2-1 (drobne, [runda 2](review/review_r2.md)): brak informacji o referencji w README — naprawione w kroku 4.
+- Zaakceptowanych i odłożonych znalezisk brak.
+- Niezweryfikowane: 40 testów sieciowych na prawdziwym API, bo plan zabrania połączeń z nim.
+
+### Poza zakresem i propozycje dalszych prac
+
+- Bez zmian zostały rzeczy z „Poza zakresem”, m.in. konsola (nie zbuduje się z nową biblioteką, D5) i `NullReferenceException` w `GetPushes`, gdy odpowiedź nie ma pola `pushes`.
+- Przed wydaniem paczki: uruchomić 40 testów sieciowych z własnym kluczem (wysyłają prawdziwe pushe na konto) i ustalić nową wersję.
+- Do konwencji repozytorium warto przenieść: publiczne przeciążenia z typem z `System.Net.Http` psują kompilację na .NET Framework, a zgodność trzeba sprawdzać także na `net472`.
