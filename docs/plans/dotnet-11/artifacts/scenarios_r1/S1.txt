@@ -1,0 +1,35 @@
+$ dotnet pack PushbulletSharp (z bieżącego drzewa, po build --no-incremental); zawartość paczki:
+    75776  2026-12-23 15:38   lib/net11.0/PushbulletSharp.dll
+    75776  2026-12-23 15:38   lib/netstandard2.0/PushbulletSharp.dll
+lib/net11.0 sha256: e71b37a69df07d0bf6945c85b34cecbcc57352ca10676abee3f5c3514c98f0f0  -
+lib/netstandard2.0 sha256: d06779c93eaeedc7e14cb2822e64c23af99479223bf16beff4ff2669f9f20a24  -
+$ dotnet build app (net11.0, własny NUGET_PACKAGES, PushbulletSharp tylko ze źródła feed)
+  Restored $T/app/app.csproj (in 836 ms).
+  app -> $T/out11/app.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.40
+$ project.assets.json
+net11.0 PushbulletSharp/1.0.0 ['lib/net11.0/PushbulletSharp.dll']
+sha256 dll w wyjściu programu: e71b37a69df07d0bf6945c85b34cecbcc57352ca10676abee3f5c3514c98f0f0  -
+$ DOTNET_ROOT=/opt/dotnet11 sh offline.sh sh run.sh /opt/dotnet11/dotnet out11/app.dll
+server PID 25086, port 46483, inode nasłuchu 108102
+gniazda nasłuchu należące do PID serwera: 1
+runtime: .NET 11.0.1
+lib TargetFramework: .NETCoreApp,Version=v11.0
+lib path: $T/out11/PushbulletSharp.dll
+lib sha256: E71B37A69DF07D0BF6945C85B34CECBCC57352CA10676ABEE3F5C3514C98F0F0
+handler: POST https://api.pushbullet.com/v2/pushes
+A1 PushNote ok: Iden=p1 Title=zażółć Type=Note
+handler: GET https://api.pushbullet.com/v2/pushes?limit=2
+A2 GetPushes: count=2 Cursor=cur titles=pierwszy,drugi
+handler: POST https://api.pushbullet.com/v2/pushes
+A3 System.Net.Http.HttpRequestException: 401 Unauthorized - No valid access token provided.
+exit app: 0
+--- log serwera
+POST /v2/pushes Authorization='Bearer test-token' body={"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"relay-s1","title":"zażółć"} -> 200
+GET /v2/pushes?limit=2 Authorization='Bearer test-token' body= -> 200
+POST /v2/pushes Authorization='Bearer test-token' body={"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"relay-s1","title":"zażółć"} -> 401

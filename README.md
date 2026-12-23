@@ -5,7 +5,7 @@ This is a simple pushbullet wrapper written in C#. You can easily add this libra
 
 There are examples of how to use the library in the test project included.
 
-The library targets netstandard2.0 (.NET Framework 4.6.1 or later). Build and test it with the .NET SDK:
+The library targets netstandard2.0 (.NET Framework 4.6.1 or later, .NET Core 2.0 or later) and net11.0. Build and test it with the .NET 11 SDK:
 
     dotnet build PushbulletSharp.sln
     dotnet test PushbulletSharp.sln
