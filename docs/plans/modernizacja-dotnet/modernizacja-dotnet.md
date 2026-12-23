@@ -1,6 +1,6 @@
 # Plan: PushbulletSharp na .NET SDK, z pakietami z NuGeta i własnym HttpClient
 
-Status planu: w toku
+Status planu: gotowy do review
 Tryb: pełny
 Gałąź robocza: `relay/modernizacja-dotnet` · docelowa: `origin/Integration`
 Bazowy SHA: `1320089` (2026-12-23)
@@ -158,7 +158,8 @@ Handoff `STEP{N}` pisze krok poprzedni przy zamykaniu, więc dalsze kroki mają 
 3. [x] **Poprawki po review końcowym.** Wykonany 2026-12-23, handoff: [`STEP3`](modernizacja-dotnet.STEP3.md).
    Zakres: R1-1. Zmiany: `PushbulletClient.Create` zamiast publicznego konstruktora z `HttpClient` (konstruktor prywatny), dostosowane `HttpClientTests.cs` (asercje bez zmian) i README, `s2_consumer` także na `net472`. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych (D10, D11). Artefakty: `artifacts/build_step3.txt`, `artifacts/test_step3.txt`, `artifacts/api_check_step3.txt`, `artifacts/s2_step3.txt`, `artifacts/grep_step3.txt`
 
-4. [ ] **Uwaga o `System.Net.Http` w README.** Zakres: R2-1. Handoff: [`STEP4`](modernizacja-dotnet.STEP4.md)
+4. [x] **Uwaga o `System.Net.Http` w README.** Wykonany 2026-12-23, handoff: [`STEP4`](modernizacja-dotnet.STEP4.md).
+   Zakres: R2-1. Zmiany: jedno zdanie w `README.md` o referencji `System.Net.Http` (D12). Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych (D12). Artefakty: `artifacts/build_step4.txt`, `artifacts/test_step4.txt`, `artifacts/readme_step4.txt`
 
 R. [ ] **Review i podsumowanie.**
    Runda 1: [raport](review/review_r1.md), [scenariusze](review/scenarios_r1.md), drzewo: 8af7a060fe3d4085536e0531fce5f97481802149, werdykt: WYMAGA POPRAWEK, decyzje: D10–D11

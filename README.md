@@ -22,6 +22,8 @@ You can pass your own `HttpClient`, for example to configure a proxy or a timeou
     // optional: a time zone for the returned dates and an end-to-end encryption password
     var encrypted = PushbulletClient.Create("your-access-token", httpClient, TimeZoneInfo.Local, "your-password");
 
+In an SDK-style project that targets .NET Framework, code that uses `HttpClient` like this also needs `<Reference Include="System.Net.Http" />` in the project file; calls to the constructors do not.
+
 The `HttpClient` belongs to you: the library never disposes or modifies it. Its `DefaultRequestHeaders` are also sent to the S3 upload address, so do not put your access token there.
 
 For more documentation and examples, check out the [Wiki](https://github.com/adamyeager/PushbulletSharp/wiki) (updated as of 01/24/2018 for 3.1.0).

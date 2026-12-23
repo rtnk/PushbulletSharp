@@ -38,3 +38,9 @@ Krok 1 dopisuje tu wynik buildu i testów po migracji. Od tego momentu to on jes
 - Build: 0 błędów, 0 ostrzeżeń ([`build_step3.txt`](build_step3.txt)).
 - Testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek ([`test_step3.txt`](test_step3.txt)).
 - M1: `API: ZGODNE` ([`api_check_step3.txt`](api_check_step3.txt)); S2 na `net8.0` i `net472`: 0 błędów ([`s2_step3.txt`](s2_step3.txt)).
+
+### Po kroku 4 (2026-12-23)
+
+- Build: 0 błędów, 0 ostrzeżeń ([`build_step4.txt`](build_step4.txt)).
+- Testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek ([`test_step4.txt`](test_step4.txt)).
+- Przykład z README na `net472` z referencją do `System.Net.Http`: 0 błędów ([`readme_step4.txt`](readme_step4.txt)).

@@ -44,10 +44,10 @@ Zmienia się tylko `README.md`; bez zmian w kodzie i testach.
 
 ## Weryfikacja
 
-- [ ] R2-1: przykład z README w projekcie SDK-style na `net472` poza repo (pakiet `Microsoft.NETFramework.ReferenceAssemblies`) kompiluje się z referencją podaną w README — 0 błędów; tylko kompilacja, bez uruchamiania.
-- [ ] `git diff --stat` poza katalogiem planu: tylko `README.md`.
-- [ ] Build: 0 błędów, 0 ostrzeżeń; testy: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek.
-- [ ] Artefakt `artifacts/readme_step4.txt` z wynikiem kompilacji przykładu.
+- [x] R2-1: przykład z README w projekcie SDK-style na `net472` poza repo (pakiet `Microsoft.NETFramework.ReferenceAssemblies`) kompiluje się z referencją podaną w README — 0 błędów; tylko kompilacja, bez uruchamiania.
+- [x] `git diff --stat` poza katalogiem planu: tylko `README.md`.
+- [x] Build: 0 błędów, 0 ostrzeżeń; testy: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek.
+- [x] Artefakt `artifacts/readme_step4.txt` z wynikiem kompilacji przykładu.
 
 ## Definicja ukończenia
 
@@ -64,6 +64,12 @@ Zmienia się tylko `README.md`; bez zmian w kodzie i testach.
 Przy zamykaniu kroku:
 - {data} — Pliki kroku: `a`, `b`
 - {data} — Pliki spoza kroku: `c` (skąd się wzięły) -->
+
+- 2026-12-23 — `README.md` → „Using your own HttpClient”: po przykładzie kodu dodane jedno zdanie o `<Reference Include="System.Net.Http" />` (D12). Odchylenia: brak.
+- 2026-12-23 — Build: 0 błędów, 0 ostrzeżeń (`artifacts/build_step4.txt`); testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek (`artifacts/test_step4.txt`). Lintera nie ma.
+- 2026-12-23 — R2-1: przykład wycięty z README, `net472` poza repo: z referencją 0 błędów i ostrzeżeń; bez niej (kontrola) 1 × `CS1069` i 2 × `CS0012` (`artifacts/readme_step4.txt`). Katalog tymczasowy tej kompilacji usunięty.
+- 2026-12-23 — `git diff --stat` poza katalogiem planu: tylko `README.md`, 2 dodane linie.
+- 2026-12-23 — Pliki kroku: `README.md`
 
 ---
 <!-- relay-footer v2 — kopiuj 1:1, nie edytuj -->
