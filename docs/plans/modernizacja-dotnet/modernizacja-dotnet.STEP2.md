@@ -64,12 +64,12 @@ Wszystko w `PushbulletSharp/PushbulletClient.cs` → `PushbulletClient`, jeśli 
 
 ## Weryfikacja
 
-- [ ] Build: 0 błędów, 0 ostrzeżeń.
-- [ ] Testy przez `offline.sh`: 0 porażek, 40 pominiętych, 3 testy szyfrowania i nowe testy offline przechodzą.
-- [ ] `grep -n 'new HttpClient()' PushbulletSharp/PushbulletClient.cs`: każde użycie najpierw sięga po podany klient.
-- [ ] M1: `API: ZGODNE`, kod 0.
-- [ ] S2: po M1 `dotnet build` kopii `artifacts/s2_consumer/` (poza repo) z `-p:LibDir=/tmp/pb_api_check/base` i w świeżej kopii z `/tmp/pb_api_check/new` — 0 błędów; potem usuń kopie i `/tmp/pb_api_check`.
-- [ ] Artefakty `*_step2.txt` w `artifacts/`.
+- [x] Build: 0 błędów, 0 ostrzeżeń.
+- [x] Testy przez `offline.sh`: 0 porażek, 40 pominiętych, 3 testy szyfrowania i nowe testy offline przechodzą.
+- [x] `grep -n 'new HttpClient()' PushbulletSharp/PushbulletClient.cs`: każde użycie najpierw sięga po podany klient.
+- [x] M1: `API: ZGODNE`, kod 0.
+- [x] S2: po M1 `dotnet build` kopii `artifacts/s2_consumer/` (poza repo) z `-p:LibDir=/tmp/pb_api_check/base` i w świeżej kopii z `/tmp/pb_api_check/new` — 0 błędów; potem usuń kopie i `/tmp/pb_api_check`.
+- [x] Artefakty `*_step2.txt` w `artifacts/`.
 
 ## Definicja ukończenia
 
@@ -86,6 +86,11 @@ Wszystko w `PushbulletSharp/PushbulletClient.cs` → `PushbulletClient`, jeśli 
 Przy zamykaniu kroku:
 - {data} — Pliki kroku: `a`, `b`
 - {data} — Pliki spoza kroku: `c` (skąd się wzięły) -->
+
+- 2026-12-23 — `PushbulletSharp/PushbulletClient.cs` → `PushbulletClient`: konstruktor z D7, pole `_httpClient`, podany klient w `GetRequest`, `PostRequest`, `PostFormUrlEncodedContentRequest`, `DeleteRequest` i `PushFileToAmazonAWS` (tam zamykany jest tylko klient utworzony przez bibliotekę); `HandleOtherStatusCodes` → `case 429` daje `TooManyRequests`. Bez odchyleń.
+- 2026-12-23 — nowy `PushbulletSharp.Tests/HttpClientTests.cs` (12 testów: notatka, lista pushy, DELETE, OAuth, `PushFile` i niepusta odpowiedź S3, 401, 429, błąd transportu, hasło, puste hasło, `null` jako klient); przykład w `README.md`.
+- 2026-12-23 — weryfikacja: build 0 błędów i 0 ostrzeżeń (`artifacts/build_step2.txt`); testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek (`artifacts/test_step2.txt`); M1 `API: ZGODNE`, kod 0 (`artifacts/api_check_step2.txt`); S2: oba buildy 0 błędów i 0 ostrzeżeń, kopie i `/tmp/pb_api_check` usunięte (`artifacts/s2_step2.txt`); `grep`: 5 miejsc, każde najpierw sięga po podany klient (`artifacts/grep_step2.txt`). S1 należy do review.
+- 2026-12-23 — Pliki kroku: `PushbulletSharp.Tests/HttpClientTests.cs`, `PushbulletSharp/PushbulletClient.cs`, `README.md`
 
 ---
 <!-- relay-footer v2 — kopiuj 1:1, nie edytuj -->

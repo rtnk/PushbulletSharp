@@ -52,11 +52,48 @@ namespace PushbulletSharp
             SetEncryptionKey(encryptionPassword);
         }
 
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PushbulletClient"/> class that sends every request,
+        /// including the file upload to Amazon S3, through the given <see cref="HttpClient"/>.
+        /// </summary>
+        /// <param name="accessToken">The access token.</param>
+        /// <param name="httpClient">
+        /// The HTTP client to use. It belongs to the caller: the library neither disposes nor modifies it.
+        /// Its <see cref="HttpClient.DefaultRequestHeaders"/> are also sent to the Amazon S3 upload address,
+        /// so do not put the access token there.
+        /// </param>
+        /// <param name="timeZoneInfo">The time zone of the returned dates.</param>
+        /// <param name="encryptionPassword">The encryption password, or null for no encryption.</param>
+        /// <exception cref="System.ArgumentNullException">accessToken or httpClient or encryptionPassword</exception>
+        public PushbulletClient(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null) : this(accessToken, timeZoneInfo)
+        {
+            if (httpClient == null)
+            {
+                throw new ArgumentNullException("httpClient");
+            }
+
+            // Set before SetEncryptionKey, which already sends a request.
+            _httpClient = httpClient;
+
+            if (encryptionPassword != null)
+            {
+                if (string.IsNullOrWhiteSpace(encryptionPassword))
+                {
+                    throw new ArgumentNullException("encryptionPassword");
+                }
+
+                SetEncryptionKey(encryptionPassword);
+            }
+        }
+
         #endregion
 
 
 
         #region properties
+
+        private readonly HttpClient _httpClient;
 
         private string _accessToken;
         /// <summary>
@@ -1169,7 +1206,7 @@ namespace PushbulletSharp
         {
             HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, url);
             request.Headers.Add(PushbulletConstants.HeadersConstants.AuthorizationKey, string.Format(PushbulletConstants.HeadersConstants.AuthorizationValue, this.AccessToken));
-            HttpClient client = new HttpClient();
+            HttpClient client = _httpClient ?? new HttpClient();
             var response = client.SendAsync(request).Result;
 
             switch((int)response.StatusCode)
@@ -1201,7 +1238,7 @@ namespace PushbulletSharp
             request.Headers.Add(PushbulletConstants.HeadersConstants.AuthorizationKey, string.Format(PushbulletConstants.HeadersConstants.AuthorizationValue, this.AccessToken));
             request.Content = new StringContent(requestObject.ToJson(), Encoding.UTF8, PushbulletConstants.MimeTypes.Json);
             
-            HttpClient client = new HttpClient();
+            HttpClient client = _httpClient ?? new HttpClient();
             var response = client.SendAsync(request).Result;
 
             switch ((int)response.StatusCode)
@@ -1235,7 +1272,7 @@ namespace PushbulletSharp
                 //string postData = string.Join("&", parameters);
                 request.Content = new FormUrlEncodedContent(parameters);
 
-                HttpClient client = new HttpClient();
+                HttpClient client = _httpClient ?? new HttpClient();
                 var response = client.SendAsync(request).Result;
 
                 switch ((int)response.StatusCode)
@@ -1266,7 +1303,7 @@ namespace PushbulletSharp
         {
             HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Delete, url);
             request.Headers.Add(PushbulletConstants.HeadersConstants.AuthorizationKey, string.Format(PushbulletConstants.HeadersConstants.AuthorizationValue, this.AccessToken));
-            HttpClient client = new HttpClient();
+            HttpClient client = _httpClient ?? new HttpClient();
             var response = client.SendAsync(request).Result;
 
             switch ((int)response.StatusCode)
@@ -1302,7 +1339,7 @@ namespace PushbulletSharp
                 case (int)HttpStatusCode.NotFound:
                     throw new HttpRequestException(PushbulletConstants.StatusCodeExceptions.NotFound);
                 case 429:
-                    throw new HttpRequestException(PushbulletConstants.StatusCodeExceptions.BadRequest);
+                    throw new HttpRequestException(PushbulletConstants.StatusCodeExceptions.TooManyRequests);
                 case (int)HttpStatusCode.InternalServerError:
                 case (int)HttpStatusCode.NotImplemented:
                 case (int)HttpStatusCode.BadGateway:
@@ -1489,8 +1526,10 @@ namespace PushbulletSharp
 
                     multiPartCont.Add(fileContent);
 
-                    using (var httpClient = new HttpClient())
+                    // Only a client created here is disposed; a supplied one belongs to the caller.
+                    using (var ownHttpClient = _httpClient == null ? new HttpClient() : null)
                     {
+                        HttpClient httpClient = _httpClient ?? ownHttpClient;
                         Task<HttpResponseMessage> httpRequest = httpClient.PostAsync(fileUploadResponse.UploadUrl, multiPartCont);
                         HttpResponseMessage httpResponse = httpRequest.Result;
 

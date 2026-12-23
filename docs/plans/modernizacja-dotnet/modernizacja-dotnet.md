@@ -1,6 +1,6 @@
 # Plan: PushbulletSharp na .NET SDK, z pakietami z NuGeta i własnym HttpClient
 
-Status planu: w toku
+Status planu: gotowy do review
 Tryb: pełny
 Gałąź robocza: `relay/modernizacja-dotnet` · docelowa: `origin/Integration`
 Bazowy SHA: `1320089` (2026-12-23)
@@ -147,7 +147,8 @@ Handoff `STEP{N}` pisze krok poprzedni przy zamykaniu, więc dalsze kroki mają 
 
 1. [x] **Migracja projektów, pakiety z NuGeta i testy bez sieci.** Wykonany 2026-12-23, handoff: [`STEP1`](modernizacja-dotnet.STEP1.md).
    Zmiany: oba projekty SDK-style, pakiety z D2, `AesEngine`, konsola poza `.sln`, testy sieciowe pomijane bez klucza, README, usunięte `packages.config` i `BouncyCastle.dll`. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych. Artefakty: `artifacts/build_step1.txt`, `artifacts/test_step1.txt`, `artifacts/api_check_step1.txt`, `artifacts/vulnerable_step1.txt`
-2. [ ] **Własny HttpClient i testy offline.** Konstruktor z D7, podany klient we wszystkich 5 miejscach, poprawka 429, testy offline, przykład w README. Handoff: [`STEP2`](modernizacja-dotnet.STEP2.md)
+2. [x] **Własny HttpClient i testy offline.** Wykonany 2026-12-23, handoff: [`STEP2`](modernizacja-dotnet.STEP2.md).
+   Zmiany: konstruktor z D7, podany klient we wszystkich 5 miejscach, 429 → `TooManyRequests`, 12 testów offline w `PushbulletSharp.Tests/HttpClientTests.cs`, przykład w README. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych. Artefakty: `artifacts/build_step2.txt`, `artifacts/test_step2.txt`, `artifacts/api_check_step2.txt`, `artifacts/s2_step2.txt`, `artifacts/grep_step2.txt`
 
 R. [ ] **Review i podsumowanie.**
 

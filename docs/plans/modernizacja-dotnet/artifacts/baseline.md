@@ -26,3 +26,9 @@ Krok 1 dopisuje tu wynik buildu i testów po migracji. Od tego momentu to on jes
 - Build: 0 błędów, 0 ostrzeżeń ([`build_step1.txt`](build_step1.txt)).
 - Testy przez `offline.sh`: 43 razem, 3 przechodzą, 40 pominiętych, 0 porażek ([`test_step1.txt`](test_step1.txt)).
 - M1: `API: ZGODNE` ([`api_check_step1.txt`](api_check_step1.txt)); brak podatnych pakietów ([`vulnerable_step1.txt`](vulnerable_step1.txt)).
+
+### Po kroku 2 (2026-12-23)
+
+- Build: 0 błędów, 0 ostrzeżeń ([`build_step2.txt`](build_step2.txt)).
+- Testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek ([`test_step2.txt`](test_step2.txt)).
+- M1: `API: ZGODNE` ([`api_check_step2.txt`](api_check_step2.txt)).
