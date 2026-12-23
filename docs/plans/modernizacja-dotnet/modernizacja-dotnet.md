@@ -1,6 +1,6 @@
 # Plan: PushbulletSharp na .NET SDK, z pakietami z NuGeta i własnym HttpClient
 
-Status planu: gotowy do review
+Status planu: w toku
 Tryb: pełny
 Gałąź robocza: `relay/modernizacja-dotnet` · docelowa: `origin/Integration`
 Bazowy SHA: `1320089` (2026-12-23)
@@ -66,7 +66,7 @@ Projekty SDK-style w miejscu starych, pod tymi samymi ścieżkami. `GenerateAsse
 
 ### Własny HttpClient
 
-Jeden nowy konstruktor (D7): `PushbulletClient(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null)`. Podany klient należy do wywołującego: biblioteka go nie zamyka i nie zmienia.
+Publiczna metoda statyczna (D10, zamiast konstruktora z D7): `PushbulletClient.Create(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null)`; konstruktor z `HttpClient` jest prywatny. Podany klient należy do wywołującego: biblioteka go nie zamyka i nie zmienia.
 
 ## Decyzje
 
@@ -79,6 +79,8 @@ Jeden nowy konstruktor (D7): `PushbulletClient(string accessToken, HttpClient ht
 - **D7** (agent, 2026-12-23): jeden konstruktor z parametrami opcjonalnymi na końcu — sprawdzone, że nie psuje żadnego wywołania z S2. Odrzucone: dwa konstruktory z mniejszą liczbą parametrów, bo `(token, null, null)` i `(token, null, tz)` przestają się kompilować (CS0121).
 - **D8** (użytkownik, 2026-12-23): scenariusze S1–S2 zatwierdzone.
 - **D9** (użytkownik, 2026-12-23): przebieg `relay-run` do review końcowego, commit na gałęzi roboczej po każdym kroku i po review, bez pusha; pauzy tylko przy pytaniach i blokadach.
+- **D10** (użytkownik, 2026-12-23): R1-1 (nowe publiczne przeciążenie konstruktora daje CS0012 w projektach SDK-style na `net472`/`net48` bez referencji do `System.Net.Http`; [raport](review/review_r1.md)) — poprawić teraz: konstruktor z `HttpClient` staje się prywatny, a klienta podaje się przez publiczną metodę statyczną `PushbulletClient.Create(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null)`. Zastępuje D7; cel 3 jest spełniony przez `Create`. Obejmuje dostosowanie testów z `HttpClientTests.cs` i README. Odrzucone: pozostawienie konstruktora z opisem wymaganej referencji w README.
+- **D11** (użytkownik, 2026-12-23): S2 obejmuje także `net472`, bez referencji do `System.Net.Http` w projekcie testowym — sam `net8.0` nie wykrył R1-1. Odrzucone: S2 tylko na `net8.0`.
 
 ## Otwarte pytania
 
@@ -110,7 +112,8 @@ Scenariusz użytkownika ma nagłówek: **S{n} · użytkownik (powód: {czego age
 **S2 · agent** — kod użytkownika napisany pod dotychczasowe API kompiluje się bez zmian
 - Warunki: po M1 biblioteki są w `/tmp/pb_api_check/base` (bazowy SHA) i `/tmp/pb_api_check/new` (bieżąca); kopia katalogu `artifacts/s2_consumer/` poza repo
 - Działania: 1. `dotnet build <kopia> -p:LibDir=/tmp/pb_api_check/base`. 2. W świeżej kopii to samo z `/tmp/pb_api_check/new`.
-- Oczekiwane: oba buildy kończą się z 0 błędów, bez zmian w `Program.cs`
+- Oczekiwane: oba buildy kończą się z 0 błędów dla `net8.0` i dla `net472` (bez referencji do `System.Net.Http` w projekcie), bez zmian w `Program.cs`
+- Zmienione po rundzie 1 (D11): doszedł `net472`; projekt `s2_consumer.csproj` rozszerza krok 3
 
 ## Środowisko i pułapki
 
@@ -150,7 +153,10 @@ Handoff `STEP{N}` pisze krok poprzedni przy zamykaniu, więc dalsze kroki mają 
 2. [x] **Własny HttpClient i testy offline.** Wykonany 2026-12-23, handoff: [`STEP2`](modernizacja-dotnet.STEP2.md).
    Zmiany: konstruktor z D7, podany klient we wszystkich 5 miejscach, 429 → `TooManyRequests`, 12 testów offline w `PushbulletSharp.Tests/HttpClientTests.cs`, przykład w README. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych. Artefakty: `artifacts/build_step2.txt`, `artifacts/test_step2.txt`, `artifacts/api_check_step2.txt`, `artifacts/s2_step2.txt`, `artifacts/grep_step2.txt`
 
+3. [ ] **Poprawki po review końcowym.** Zakres: R1-1. Handoff: [`STEP3`](modernizacja-dotnet.STEP3.md)
+
 R. [ ] **Review i podsumowanie.**
+   Runda 1: [raport](review/review_r1.md), [scenariusze](review/scenarios_r1.md), drzewo: 8af7a060fe3d4085536e0531fce5f97481802149, werdykt: WYMAGA POPRAWEK, decyzje: D10–D11
 
 <!-- Wpis review pośredniego, w osobnym akapicie po kroku:
 

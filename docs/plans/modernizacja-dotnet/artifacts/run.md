@@ -10,4 +10,5 @@ Pliki zaakceptowane: brak
 | Data | Krok | Zwrot nr | Status | Pytania i odpowiedzi | Commit |
 |---|---|---|---|---|---|
 | 2026-12-23 | 1 | — | WYKONANY | — | `21539e2` |
-| 2026-12-23 | 2 | — | WYKONANY | — | `(sha)` |
+| 2026-12-23 | 2 | — | WYKONANY | — | `8b6d480` |
+| 2026-12-23 | R | — | runda 1: WYMAGA POPRAWEK | R1-1 → D10, krok 3; S2 → D11 | `(sha)` |
