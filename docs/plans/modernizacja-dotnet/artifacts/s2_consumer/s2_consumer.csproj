@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Wymaga -p:LibDir=<katalog z PushbulletSharp.dll>; buduj kopię poza repo. -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup>
+  <ItemGroup><Reference Include="PushbulletSharp"><HintPath>$(LibDir)/PushbulletSharp.dll</HintPath></Reference></ItemGroup>
+</Project>

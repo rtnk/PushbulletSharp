@@ -11,7 +11,12 @@ namespace PushbulletSharp.Tests
         [TestInitialize]
         public void TestInit()
         {
-            ApiKey = "--YOURKEYGOESHERE--";
+            ApiKey = Environment.GetEnvironmentVariable("PUSHBULLET_TEST_API_KEY");
+            if (string.IsNullOrEmpty(ApiKey))
+            {
+                Assert.Inconclusive("Set PUSHBULLET_TEST_API_KEY to run the tests that call the Pushbullet API.");
+            }
+
             Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
 
             //Optional pass in your timezone
