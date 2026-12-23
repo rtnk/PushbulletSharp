@@ -1,0 +1,41 @@
+# S2 przed zmianą biblioteki (kod z 8b6d480), 2026-12-23
+== base
+  s2_consumer -> <kopia>/bin/Debug/net8.0/s2_consumer.dll
+  s2_consumer -> <kopia>/bin/Debug/net472/s2_consumer.exe
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+kod 0
+== new
+<kopia>/Program.cs(18,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(19,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(20,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(21,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(22,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(25,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(26,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(27,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(28,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(29,13): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+<kopia>/Program.cs(31,72): error CS0012: The type 'HttpClient' is defined in an assembly that is not referenced. You must add a reference to assembly 'System.Net.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. [<kopia>/s2_consumer.csproj::TargetFramework=net472]
+  s2_consumer -> <kopia>/bin/Debug/net8.0/s2_consumer.dll
+Build FAILED.
+    0 Warning(s)
+    11 Error(s)
+kod 1
+
+# S2 po zmianie, 2026-12-23 (biblioteki ze świeżego M1)
+== base
+  s2_consumer -> <kopia>/bin/Debug/net472/s2_consumer.exe
+  s2_consumer -> <kopia>/bin/Debug/net8.0/s2_consumer.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+kod 0
+== new
+  s2_consumer -> <kopia>/bin/Debug/net472/s2_consumer.exe
+  s2_consumer -> <kopia>/bin/Debug/net8.0/s2_consumer.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+kod 0

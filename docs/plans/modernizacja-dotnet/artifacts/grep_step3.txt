@@ -1,0 +1,2 @@
+$ grep -rn 'new PushbulletClient(' README.md PushbulletSharp.Tests/HttpClientTests.cs
+kod 1

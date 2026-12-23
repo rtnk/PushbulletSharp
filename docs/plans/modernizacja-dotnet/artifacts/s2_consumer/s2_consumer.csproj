@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Wymaga -p:LibDir=<katalog z PushbulletSharp.dll>; buduj kopię poza repo. -->
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup>
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFrameworks>net8.0;net472</TargetFrameworks></PropertyGroup>
   <ItemGroup><Reference Include="PushbulletSharp"><HintPath>$(LibDir)/PushbulletSharp.dll</HintPath></Reference></ItemGroup>
+  <!-- net472 celowo bez referencji do System.Net.Http (D11); pakiet pozwala budować na Linuksie. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

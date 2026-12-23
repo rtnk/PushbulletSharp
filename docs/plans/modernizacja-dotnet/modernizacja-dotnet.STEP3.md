@@ -52,11 +52,11 @@ Zachowanie klienta poza sposobem jego tworzenia się nie zmienia.
 
 ## Weryfikacja
 
-- [ ] R1-1: po zmianie M1 i S2 w świeżych kopiach — `base` i `new` po 0 błędów na `net8.0` i `net472`; potem usuń kopie i `/tmp/pb_api_check`.
-- [ ] M1: `API: ZGODNE`, kod 0.
-- [ ] Build: 0 błędów, 0 ostrzeżeń; testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek.
-- [ ] `grep -rn 'new PushbulletClient(' README.md PushbulletSharp.Tests/HttpClientTests.cs`: brak wywołań z `HttpClient`.
-- [ ] Artefakty `*_step3.txt` w `artifacts/`, w tym wynik S2 przed zmianą i po niej.
+- [x] R1-1: po zmianie M1 i S2 w świeżych kopiach — `base` i `new` po 0 błędów na `net8.0` i `net472`; potem usuń kopie i `/tmp/pb_api_check`.
+- [x] M1: `API: ZGODNE`, kod 0.
+- [x] Build: 0 błędów, 0 ostrzeżeń; testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek.
+- [x] `grep -rn 'new PushbulletClient(' README.md PushbulletSharp.Tests/HttpClientTests.cs`: brak wywołań z `HttpClient`.
+- [x] Artefakty `*_step3.txt` w `artifacts/`, w tym wynik S2 przed zmianą i po niej.
 
 ## Definicja ukończenia
 
@@ -73,6 +73,12 @@ Zachowanie klienta poza sposobem jego tworzenia się nie zmienia.
 Przy zamykaniu kroku:
 - {data} — Pliki kroku: `a`, `b`
 - {data} — Pliki spoza kroku: `c` (skąd się wzięły) -->
+
+- 2026-12-23 — `s2_consumer.csproj` rozszerzony o `net472`; przed zmianą biblioteki: M1 `API: ZGODNE`, S2 `base` 0 błędów, `new` 11 × CS0012 na `net472` (tak jak oczekiwano; `artifacts/s2_step3.txt`).
+- 2026-12-23 — `PushbulletClient.cs`: dodany `Create`, konstruktor z `HttpClient` prywatny (dokumentacja XML przeniesiona do `Create`, walidacja została w konstruktorze); 4 wywołania w `HttpClientTests.cs` i 2 w `README.md` → `PushbulletClient.Create`; asercje bez zmian.
+- 2026-12-23 — Weryfikacja: build 0 błędów i ostrzeżeń (`artifacts/build_step3.txt`); testy przez `offline.sh` 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek (`artifacts/test_step3.txt`); M1 `API: ZGODNE`, kod 0 (`artifacts/api_check_step3.txt`); S2 po zmianie w świeżych kopiach: `base` i `new` po 0 błędów i ostrzeżeń na `net8.0` i `net472` (`artifacts/s2_step3.txt`); `grep` bez wywołań konstruktora z `HttpClient` (`artifacts/grep_step3.txt`). Kopie i `/tmp/pb_api_check` usunięte. Odchylenia: brak.
+- 2026-12-23 — Pliki kroku: `PushbulletSharp.Tests/HttpClientTests.cs`, `PushbulletSharp/PushbulletClient.cs`, `README.md` (w katalogu planu dodatkowo `artifacts/s2_consumer/s2_consumer.csproj`)
+- 2026-12-23 — Pliki spoza kroku: `docs/plans/modernizacja-dotnet/artifacts/run.md` (wpis prowadzącego przebieg)
 
 ---
 <!-- relay-footer v2 — kopiuj 1:1, nie edytuj -->

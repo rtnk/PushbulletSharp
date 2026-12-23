@@ -1,6 +1,6 @@
 # Plan: PushbulletSharp na .NET SDK, z pakietami z NuGeta i własnym HttpClient
 
-Status planu: w toku
+Status planu: gotowy do review
 Tryb: pełny
 Gałąź robocza: `relay/modernizacja-dotnet` · docelowa: `origin/Integration`
 Bazowy SHA: `1320089` (2026-12-23)
@@ -108,6 +108,7 @@ Scenariusz użytkownika ma nagłówek: **S{n} · użytkownik (powód: {czego age
 - Warunki: osobny projekt net8.0 poza repo, z referencją do zbudowanej `PushbulletSharp.dll` i pakietami z D2; lokalny serwer HTTP na wolnym porcie `127.0.0.1`; `HttpClient` z handlerem, który kieruje żądania na ten serwer; token `test-token`; build poza `offline.sh` (pobiera pakiety), a przez `artifacts/offline.sh` uruchomienie gotowego programu razem z serwerem
 - Działania: 1. `PushNote` z `Title="zażółć"`, `Body="b"`, serwer odpowiada 200 i poprawnym pushem. 2. `GetPushes` z `Limit=2`, serwer odpowiada 200, dwoma pushami i `cursor="cur"`. 3. `PushNote`, serwer odpowiada 401. 4. `PushNote`, serwer odpowiada 429. 5. Ponownie działanie 1 na tym samym kliencie.
 - Oczekiwane: serwer dostał `POST /v2/pushes` z `Authorization: Bearer test-token` i JSON-em z `"type":"note"` oraz tytułem „zażółć”, potem `GET /v2/pushes?limit=2`; wynik ma 2 pushe i `Cursor="cur"`; działania 3 i 4 rzucają `HttpRequestException` z komunikatem zaczynającym się od „401 Unauthorized” i „429 Too Many Requests”; działanie 5 się udaje, czyli podany klient nie został zamknięty
+- Zmienione w kroku 3: klienta z własnym `HttpClient` tworzy się przez `PushbulletClient.Create("test-token", httpClient)`, nie konstruktorem (D10)
 
 **S2 · agent** — kod użytkownika napisany pod dotychczasowe API kompiluje się bez zmian
 - Warunki: po M1 biblioteki są w `/tmp/pb_api_check/base` (bazowy SHA) i `/tmp/pb_api_check/new` (bieżąca); kopia katalogu `artifacts/s2_consumer/` poza repo
@@ -153,7 +154,8 @@ Handoff `STEP{N}` pisze krok poprzedni przy zamykaniu, więc dalsze kroki mają 
 2. [x] **Własny HttpClient i testy offline.** Wykonany 2026-12-23, handoff: [`STEP2`](modernizacja-dotnet.STEP2.md).
    Zmiany: konstruktor z D7, podany klient we wszystkich 5 miejscach, 429 → `TooManyRequests`, 12 testów offline w `PushbulletSharp.Tests/HttpClientTests.cs`, przykład w README. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych. Artefakty: `artifacts/build_step2.txt`, `artifacts/test_step2.txt`, `artifacts/api_check_step2.txt`, `artifacts/s2_step2.txt`, `artifacts/grep_step2.txt`
 
-3. [ ] **Poprawki po review końcowym.** Zakres: R1-1. Handoff: [`STEP3`](modernizacja-dotnet.STEP3.md)
+3. [x] **Poprawki po review końcowym.** Wykonany 2026-12-23, handoff: [`STEP3`](modernizacja-dotnet.STEP3.md).
+   Zakres: R1-1. Zmiany: `PushbulletClient.Create` zamiast publicznego konstruktora z `HttpClient` (konstruktor prywatny), dostosowane `HttpClientTests.cs` (asercje bez zmian) i README, `s2_consumer` także na `net472`. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych (D10, D11). Artefakty: `artifacts/build_step3.txt`, `artifacts/test_step3.txt`, `artifacts/api_check_step3.txt`, `artifacts/s2_step3.txt`, `artifacts/grep_step3.txt`
 
 R. [ ] **Review i podsumowanie.**
    Runda 1: [raport](review/review_r1.md), [scenariusze](review/scenarios_r1.md), drzewo: 8af7a060fe3d4085536e0531fce5f97481802149, werdykt: WYMAGA POPRAWEK, decyzje: D10–D11

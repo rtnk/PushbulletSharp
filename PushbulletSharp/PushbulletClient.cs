@@ -54,7 +54,7 @@ namespace PushbulletSharp
 
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PushbulletClient"/> class that sends every request,
+        /// Creates a <see cref="PushbulletClient"/> that sends every request,
         /// including the file upload to Amazon S3, through the given <see cref="HttpClient"/>.
         /// </summary>
         /// <param name="accessToken">The access token.</param>
@@ -65,8 +65,17 @@ namespace PushbulletSharp
         /// </param>
         /// <param name="timeZoneInfo">The time zone of the returned dates.</param>
         /// <param name="encryptionPassword">The encryption password, or null for no encryption.</param>
+        /// <returns>The new client.</returns>
         /// <exception cref="System.ArgumentNullException">accessToken or httpClient or encryptionPassword</exception>
-        public PushbulletClient(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null) : this(accessToken, timeZoneInfo)
+        public static PushbulletClient Create(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null)
+        {
+            return new PushbulletClient(accessToken, httpClient, timeZoneInfo, encryptionPassword);
+        }
+
+
+        // Private on purpose: a public overload with HttpClient makes the compiler require System.Net.Http
+        // from every caller of the other constructors (CS0012 on .NET Framework). Use Create.
+        private PushbulletClient(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null) : this(accessToken, timeZoneInfo)
         {
             if (httpClient == null)
             {

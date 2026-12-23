@@ -34,7 +34,7 @@ namespace PushbulletSharp.Tests
         {
             _handler = new StubHandler();
             _httpClient = new HttpClient(_handler);
-            _client = new PushbulletClient("test-token", _httpClient);
+            _client = PushbulletClient.Create("test-token", _httpClient);
         }
 
 
@@ -176,7 +176,7 @@ namespace PushbulletSharp.Tests
             // The user_iden, password and key are from PushBullet's API doc
             _handler.Enqueue(HttpStatusCode.OK, "{\"iden\":\"up0snaKOsn\"}");
 
-            PushbulletClient client = new PushbulletClient("test-token", _httpClient, encryptionPassword: "hunter2");
+            PushbulletClient client = PushbulletClient.Create("test-token", _httpClient, encryptionPassword: "hunter2");
 
             Assert.AreEqual("1sW28zp7CWv5TtGjlQpDHHG4Cbr9v36fG5o4f74LsKg=", client.EncryptionKey);
             Assert.AreEqual("https://api.pushbullet.com/v2/users/me", _handler.Requests[0].Url);
@@ -187,7 +187,7 @@ namespace PushbulletSharp.Tests
         public void BlankEncryptionPasswordThrows()
         {
             ArgumentNullException exception = Assert.ThrowsExactly<ArgumentNullException>(
-                () => new PushbulletClient("test-token", _httpClient, encryptionPassword: " "));
+                () => PushbulletClient.Create("test-token", _httpClient, encryptionPassword: " "));
 
             Assert.AreEqual("encryptionPassword", exception.ParamName);
             Assert.AreEqual(0, _handler.Requests.Count);
@@ -198,7 +198,7 @@ namespace PushbulletSharp.Tests
         public void NullHttpClientThrows()
         {
             ArgumentNullException exception = Assert.ThrowsExactly<ArgumentNullException>(
-                () => new PushbulletClient("test-token", (HttpClient)null));
+                () => PushbulletClient.Create("test-token", (HttpClient)null));
 
             Assert.AreEqual("httpClient", exception.ParamName);
         }

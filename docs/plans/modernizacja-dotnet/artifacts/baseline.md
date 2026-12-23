@@ -32,3 +32,9 @@ Krok 1 dopisuje tu wynik buildu i testów po migracji. Od tego momentu to on jes
 - Build: 0 błędów, 0 ostrzeżeń ([`build_step2.txt`](build_step2.txt)).
 - Testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek ([`test_step2.txt`](test_step2.txt)).
 - M1: `API: ZGODNE` ([`api_check_step2.txt`](api_check_step2.txt)).
+
+### Po kroku 3 (2026-12-23)
+
+- Build: 0 błędów, 0 ostrzeżeń ([`build_step3.txt`](build_step3.txt)).
+- Testy przez `offline.sh`: 55 razem, 15 przechodzi, 40 pominiętych, 0 porażek ([`test_step3.txt`](test_step3.txt)).
+- M1: `API: ZGODNE` ([`api_check_step3.txt`](api_check_step3.txt)); S2 na `net8.0` i `net472`: 0 błędów ([`s2_step3.txt`](s2_step3.txt)).
