@@ -1,0 +1,47 @@
+$ bash artifacts/api_check.sh   (przygotowanie warunków: M1)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.55
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.78
+Skipping NuGet package signature verification.
+You can invoke the tool using the following command: apicompat
+Tool 'microsoft.dotnet.apicompat.tool' (version '8.0.401') was successfully installed.
+APICompat ran successfully without finding any breaking changes.
+API: ZGODNE
+kod: 0
+-rw-r--r-- 1 root root 78336 Dec 23 15:10 /tmp/pb_api_check/base/PushbulletSharp.dll
+-rw-r--r-- 1 root root 78848 Dec 23 15:09 /tmp/pb_api_check/new/PushbulletSharp.dll
+e1bb4af28de3f156404f8f4e3621e98478798abe43a5ed423e0b97a6917fa690  /tmp/pb_api_check/base/PushbulletSharp.dll
+22d7f8c2e352ef0ac26aeb3cccd8f2e1cef16e7712df0ac8dd780aa2cef5f960  /tmp/pb_api_check/new/PushbulletSharp.dll
+$ dotnet build /tmp/relay-s1.ZwlzgN/s2_base -p:LibDir=/tmp/pb_api_check/base
+  Determining projects to restore...
+  Restored /tmp/relay-s1.ZwlzgN/s2_base/s2_consumer.csproj (in 152 ms).
+  s2_consumer -> /tmp/relay-s1.ZwlzgN/s2_base/bin/Debug/net8.0/s2_consumer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.28
+kod: 0
+Program.cs identyczny z oryginałem
+$ dotnet build /tmp/relay-s1.ZwlzgN/s2_new -p:LibDir=/tmp/pb_api_check/new
+  Determining projects to restore...
+  Restored /tmp/relay-s1.ZwlzgN/s2_new/s2_consumer.csproj (in 149 ms).
+  s2_consumer -> /tmp/relay-s1.ZwlzgN/s2_new/bin/Debug/net8.0/s2_consumer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.27
+kod: 0
+Program.cs identyczny z oryginałem

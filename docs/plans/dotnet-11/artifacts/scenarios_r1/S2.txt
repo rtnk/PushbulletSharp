@@ -1,0 +1,65 @@
+$ s2_consumer.csproj (kopia poza repo)
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- relay-s2: PackageReference zamiast Reference -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFrameworks>net8.0;net472</TargetFrameworks></PropertyGroup>
+  <ItemGroup><PackageReference Include="PushbulletSharp" Version="1.0.0" /></ItemGroup>
+  <!-- net472 celowo bez referencji do System.Net.Http (D11); pakiet pozwala budować na Linuksie. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
+Program.cs identyczny z oryginałem: tak
+$ dotnet build -f net8.0 (systemowy dotnet 8.0.134)
+  Determining projects to restore...
+  Restored $T/s2/s2_consumer.csproj (in 873 ms).
+  s2_consumer -> $T/s2/bin/Debug/net8.0/s2_consumer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.69
+$ dotnet build -f net472 (systemowy dotnet 8.0.134)
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  s2_consumer -> $T/s2/bin/Debug/net472/s2_consumer.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.75
+$ project.assets.json
+.NETFramework,Version=v4.7.2 PushbulletSharp/1.0.0 compile ['lib/netstandard2.0/PushbulletSharp.dll'] runtime ['lib/netstandard2.0/PushbulletSharp.dll']
+net8.0 PushbulletSharp/1.0.0 compile ['lib/netstandard2.0/PushbulletSharp.dll'] runtime ['lib/netstandard2.0/PushbulletSharp.dll']
+net8.0 dll w wyjściu: d06779c93eaeedc7e14cb2822e64c23af99479223bf16beff4ff2669f9f20a24  -
+net472 dll w wyjściu: d06779c93eaeedc7e14cb2822e64c23af99479223bf16beff4ff2669f9f20a24  -
+lib/netstandard2.0 w paczce: d06779c93eaeedc7e14cb2822e64c23af99479223bf16beff4ff2669f9f20a24  -
+$ program z S1 jako net8.0: build systemowym dotnet 8
+  Restored $T/s2app/app.csproj (in 244 ms).
+  app -> $T/out8/app.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.45
+net8.0 PushbulletSharp/1.0.0 ['lib/netstandard2.0/PushbulletSharp.dll']
+$ sh offline.sh sh run.sh /usr/bin/dotnet out8/app.dll
+server PID 25316, port 46209, inode nasłuchu 110949
+gniazda nasłuchu należące do PID serwera: 1
+runtime: .NET 8.0.34
+lib TargetFramework: .NETStandard,Version=v2.0
+lib path: $T/out8/PushbulletSharp.dll
+lib sha256: D06779C93EAEEDC7E14CB2822E64C23AF99479223BF16BEFF4FF2669F9F20A24
+handler: POST https://api.pushbullet.com/v2/pushes
+A1 PushNote ok: Iden=p1 Title=zażółć Type=Note
+handler: GET https://api.pushbullet.com/v2/pushes?limit=2
+A2 GetPushes: count=2 Cursor=cur titles=pierwszy,drugi
+handler: POST https://api.pushbullet.com/v2/pushes
+A3 System.Net.Http.HttpRequestException: 401 Unauthorized - No valid access token provided.
+exit app: 0
+--- log serwera
+POST /v2/pushes Authorization='Bearer test-token' body={"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"relay-s1","title":"zażółć"} -> 200
+GET /v2/pushes?limit=2 Authorization='Bearer test-token' body= -> 200
+POST /v2/pushes Authorization='Bearer test-token' body={"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"relay-s1","title":"zażółć"} -> 401

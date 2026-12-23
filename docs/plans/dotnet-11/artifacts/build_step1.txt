@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /home/user/rtnk/pushbulletsharp/PushbulletSharp/PushbulletSharp.csproj (in 242 ms).
+  Restored /home/user/rtnk/pushbulletsharp/PushbulletSharp.Tests/PushbulletSharp.Tests.csproj (in 243 ms).
+  PushbulletSharp -> /home/user/rtnk/pushbulletsharp/PushbulletSharp/bin/Debug/netstandard2.0/PushbulletSharp.dll
+  PushbulletSharp -> /home/user/rtnk/pushbulletsharp/PushbulletSharp/bin/Debug/net11.0/PushbulletSharp.dll
+  PushbulletSharp.Tests -> /home/user/rtnk/pushbulletsharp/PushbulletSharp.Tests/bin/Debug/net11.0/PushbulletSharp.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.15

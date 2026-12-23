@@ -1,0 +1,5 @@
+1209:            HttpClient client = _httpClient ?? new HttpClient();
+1241:            HttpClient client = _httpClient ?? new HttpClient();
+1275:                HttpClient client = _httpClient ?? new HttpClient();
+1306:            HttpClient client = _httpClient ?? new HttpClient();
+1530:                    using (var ownHttpClient = _httpClient == null ? new HttpClient() : null)

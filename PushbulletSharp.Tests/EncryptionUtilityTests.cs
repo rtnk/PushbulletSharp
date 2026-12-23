@@ -4,7 +4,7 @@ using System;
 namespace PushbulletSharp.Tests
 {
     [TestClass]
-    public class EncryptionUtilityTests : TestBase
+    public class EncryptionUtilityTests
     {
         /// <summary>
         /// Keys the generation test.

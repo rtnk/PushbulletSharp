@@ -1,0 +1,49 @@
+Program: projekt net8.0 w /tmp/relay-s1.ZwlzgN/app (poza repo), referencja do zbudowanej PushbulletSharp.dll, Newtonsoft.Json 13.0.4, BouncyCastle.Cryptography 2.7.0.
+Działania w programie: PushNote(Title=zażółć, Body=b); GetPushes(Limit=2); PushNote x2; PushNote ponownie - jeden klient z podanym HttpClient, token test-token. Serwer odpowiada kolejno 200, 200, 401, 429, 200.
+$ sh artifacts/offline.sh sh run.sh /tmp/relay-s1.ZwlzgN
+serwer PID=7386 port=34595
+/proc/net/tcp: LISTEN 0100007F:8723 (port 34595), inode 36593, należy do PID 7386: True
+--- program
+== 1 PushNote 200
+  handler: POST https://api.pushbullet.com/v2/pushes
+  wynik: iden=relay-s1-1 type=Note title=zażółć body=b
+== 2 GetPushes Limit=2
+  handler: GET https://api.pushbullet.com/v2/pushes?limit=2
+  wynik: liczba=2 Cursor="cur"
+    relay-s1-a Note A
+    relay-s1-b Note B
+== 3 PushNote 401
+  handler: POST https://api.pushbullet.com/v2/pushes
+  wyjątek: System.Net.Http.HttpRequestException: 401 Unauthorized - No valid access token provided.
+== 4 PushNote 429
+  handler: POST https://api.pushbullet.com/v2/pushes
+  wyjątek: System.Net.Http.HttpRequestException: 429 Too Many Requests - You have been ratelimited for making too many requests to the server.
+== 5 PushNote 200 ponownie
+  handler: POST https://api.pushbullet.com/v2/pushes
+  wynik: iden=relay-s1-5 type=Note title=zażółć body=b
+kod wyjścia: 0
+--- log serwera
+POST /v2/pushes -> 200
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  body sparsowane: {"channel_tag": null, "client_iden": null, "device_iden": null, "email": null, "source_device_iden": null, "type": "note", "body": "b", "title": "zażółć"}
+GET /v2/pushes?limit=2 -> 200
+  Authorization: Bearer test-token
+  Content-Type: None
+POST /v2/pushes -> 401
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  body sparsowane: {"channel_tag": null, "client_iden": null, "device_iden": null, "email": null, "source_device_iden": null, "type": "note", "body": "b", "title": "zażółć"}
+POST /v2/pushes -> 429
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  body sparsowane: {"channel_tag": null, "client_iden": null, "device_iden": null, "email": null, "source_device_iden": null, "type": "note", "body": "b", "title": "zażółć"}
+POST /v2/pushes -> 200
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  body sparsowane: {"channel_tag": null, "client_iden": null, "device_iden": null, "email": null, "source_device_iden": null, "type": "note", "body": "b", "title": "zażółć"}
+kod offline.sh: 0

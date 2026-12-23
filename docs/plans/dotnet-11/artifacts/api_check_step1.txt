@@ -1,0 +1,17 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.58
+MSBuild server unavailable: could not connect to the server within the timeout window; the server may have failed to start. Falling back to an in-process build.
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.52
+== f2a35b0 -> netstandard2.0: APICompat ran successfully without finding any breaking changes.
+== f2a35b0 -> net11.0: APICompat ran successfully without finding any breaking changes.
+API: ZGODNE
+exit 0

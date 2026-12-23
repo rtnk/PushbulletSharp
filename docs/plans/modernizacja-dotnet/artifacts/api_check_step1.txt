@@ -1,0 +1,17 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.24
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.86
+Skipping NuGet package signature verification.
+You can invoke the tool using the following command: apicompat
+Tool 'microsoft.dotnet.apicompat.tool' (version '8.0.401') was successfully installed.
+APICompat ran successfully without finding any breaking changes.
+API: ZGODNE

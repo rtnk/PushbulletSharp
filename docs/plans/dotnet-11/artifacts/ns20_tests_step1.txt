@@ -1,0 +1,54 @@
+MSBuild server unavailable: could not connect to the server within the timeout window; the server may have failed to start. Falling back to an in-process build.
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.60
+Testowane wydanie: netstandard2.0
+Test run for /tmp/tmp.h50P46tOOE/PushbulletSharp.Tests/bin/Debug/net11.0/PushbulletSharp.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+  Skipped ListChatsTest [25 ms]
+  Skipped CreateChatTest [< 1 ms]
+  Skipped UpdateChatMuteTrueTest [< 1 ms]
+  Skipped UpdateChatMuteFalseTest [< 1 ms]
+  Skipped DeleteChatTest [< 1 ms]
+  Skipped PushbulletGetContactsTest [< 1 ms]
+  Skipped PushbulletGetActiveContactsTest [< 1 ms]
+  Skipped PushbulletCreateContactTest [< 1 ms]
+  Skipped PushbulletUpdateContactTest [< 1 ms]
+  Skipped PushbulletDeleteContactTest [< 1 ms]
+  Skipped EncryptedEphemeralTest [< 1 ms]
+  Skipped EncryptedSMSTest [< 1 ms]
+  Skipped UnencryptedSMSTest [< 1 ms]
+  Skipped EncryptedUniversalCopyPastTest [< 1 ms]
+  Skipped UnencryptedUniversalCopyPastTest [< 1 ms]
+  Skipped EncryptedNotificationTest [< 1 ms]
+  Skipped UnencryptedNotificationTest [< 1 ms]
+  Skipped EncryptedDismissalTest [< 1 ms]
+  Skipped UnencryptedDismissalTest [< 1 ms]
+  Skipped RequestTokenTest [< 1 ms]
+  Skipped CurrentUserInfoTest [< 1 ms]
+  Skipped DevicesTest [< 1 ms]
+  Skipped ActiveDevicesTest [< 1 ms]
+  Skipped PushbulletPushNoteTest [< 1 ms]
+  Skipped PushbulletPushNoteByEmailTest [< 1 ms]
+  Skipped PushbulletPushLinkTest [< 1 ms]
+  Skipped PushbulletPushFileTest [< 1 ms]
+  Skipped GetPushesAllSince [< 1 ms]
+  Skipped GetPushesNotesAndFilesSince [< 1 ms]
+  Skipped GetPushesAll [< 1 ms]
+  Skipped GetPushesAllWithCursor [< 1 ms]
+  Skipped GatAllPushesByEmail [< 1 ms]
+  Skipped GetPushesWithLimit [< 1 ms]
+  Skipped GetPushesSinceLastPush [< 1 ms]
+  Skipped GetPushesActive [< 1 ms]
+  Skipped PushbulletGetSubscriptionsTest [< 1 ms]
+  Skipped PushbulletGetActiveSubscriptionsTest [< 1 ms]
+  Skipped PushbulletGetChannelInformationTest [< 1 ms]
+  Skipped PushbulletSubscribeToChannelTest [< 1 ms]
+  Skipped PushbulletUnsubscribeFromChannelTest [< 1 ms]
+
+Passed!  - Failed:     0, Passed:    15, Skipped:    40, Total:    55, Duration: 374 ms - PushbulletSharp.Tests.dll (net11.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+exit 0

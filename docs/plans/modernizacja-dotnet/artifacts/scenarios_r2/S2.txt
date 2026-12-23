@@ -1,0 +1,41 @@
+Tool 'microsoft.dotnet.apicompat.tool' (version '8.0.401') was successfully installed.
+APICompat ran successfully without finding any breaking changes.
+API: ZGODNE
+kod: 0
+
+$ dotnet build <świeża kopia s2_base> -p:LibDir=/tmp/pb_api_check/base --nologo
+  Determining projects to restore...
+  Restored /tmp/tmp.xVTnJHv6Z0/s2_base/s2_consumer.csproj (in 240 ms).
+  s2_consumer -> /tmp/tmp.xVTnJHv6Z0/s2_base/bin/Debug/net472/s2_consumer.exe
+  s2_consumer -> /tmp/tmp.xVTnJHv6Z0/s2_base/bin/Debug/net8.0/s2_consumer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.33
+kod: 0
+Program.cs identyczny z artifacts/s2_consumer
+-rw-r--r-- 1 root root 7680 Dec 23 15:17 /tmp/tmp.xVTnJHv6Z0/s2_base/bin/Debug/net8.0/s2_consumer.dll
+-rw-r--r-- 1 root root 7680 Dec 23 15:17 /tmp/tmp.xVTnJHv6Z0/s2_base/bin/Debug/net472/s2_consumer.exe
+
+$ dotnet build <świeża kopia s2_new> -p:LibDir=/tmp/pb_api_check/new --nologo
+  Determining projects to restore...
+  Restored /tmp/tmp.xVTnJHv6Z0/s2_new/s2_consumer.csproj (in 230 ms).
+  s2_consumer -> /tmp/tmp.xVTnJHv6Z0/s2_new/bin/Debug/net472/s2_consumer.exe
+  s2_consumer -> /tmp/tmp.xVTnJHv6Z0/s2_new/bin/Debug/net8.0/s2_consumer.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.20
+kod: 0
+Program.cs identyczny z artifacts/s2_consumer
+-rw-r--r-- 1 root root 7680 Dec 23 15:17 /tmp/tmp.xVTnJHv6Z0/s2_new/bin/Debug/net8.0/s2_consumer.dll
+-rw-r--r-- 1 root root 7680 Dec 23 15:17 /tmp/tmp.xVTnJHv6Z0/s2_new/bin/Debug/net472/s2_consumer.exe
+
+$ grep -c System.Net.Http s2_consumer.csproj (poza komentarzem)
+0
+e1bb4af28de3f156404f8f4e3621e98478798abe43a5ed423e0b97a6917fa690  /tmp/pb_api_check/base/PushbulletSharp.dll
+7d59c3fa9c8c5968121b95891667ede16c98bb7415e9fbe7c553fcb1d02f3c1e  /tmp/pb_api_check/new/PushbulletSharp.dll
