@@ -1,6 +1,6 @@
 # Plan: PushbulletSharp na .NET SDK, z pakietami z NuGeta i własnym HttpClient
 
-Status planu: gotowy do review
+Status planu: w toku
 Tryb: pełny
 Gałąź robocza: `relay/modernizacja-dotnet` · docelowa: `origin/Integration`
 Bazowy SHA: `1320089` (2026-12-23)
@@ -81,6 +81,7 @@ Publiczna metoda statyczna (D10, zamiast konstruktora z D7): `PushbulletClient.C
 - **D9** (użytkownik, 2026-12-23): przebieg `relay-run` do review końcowego, commit na gałęzi roboczej po każdym kroku i po review, bez pusha; pauzy tylko przy pytaniach i blokadach.
 - **D10** (użytkownik, 2026-12-23): R1-1 (nowe publiczne przeciążenie konstruktora daje CS0012 w projektach SDK-style na `net472`/`net48` bez referencji do `System.Net.Http`; [raport](review/review_r1.md)) — poprawić teraz: konstruktor z `HttpClient` staje się prywatny, a klienta podaje się przez publiczną metodę statyczną `PushbulletClient.Create(string accessToken, HttpClient httpClient, TimeZoneInfo timeZoneInfo = null, string encryptionPassword = null)`. Zastępuje D7; cel 3 jest spełniony przez `Create`. Obejmuje dostosowanie testów z `HttpClientTests.cs` i README. Odrzucone: pozostawienie konstruktora z opisem wymaganej referencji w README.
 - **D11** (użytkownik, 2026-12-23): S2 obejmuje także `net472`, bez referencji do `System.Net.Http` w projekcie testowym — sam `net8.0` nie wykrył R1-1. Odrzucone: S2 tylko na `net8.0`.
+- **D12** (użytkownik, 2026-12-23): R2-1 (przykład z `Create` w README nie kompiluje się w projekcie SDK-style na `net472` bez referencji do `System.Net.Http`; [raport](review/review_r2.md)) — poprawić teraz: jedno zdanie w README o tej referencji. Odrzucone: README bez zmian.
 
 ## Otwarte pytania
 
@@ -157,8 +158,11 @@ Handoff `STEP{N}` pisze krok poprzedni przy zamykaniu, więc dalsze kroki mają 
 3. [x] **Poprawki po review końcowym.** Wykonany 2026-12-23, handoff: [`STEP3`](modernizacja-dotnet.STEP3.md).
    Zakres: R1-1. Zmiany: `PushbulletClient.Create` zamiast publicznego konstruktora z `HttpClient` (konstruktor prywatny), dostosowane `HttpClientTests.cs` (asercje bez zmian) i README, `s2_consumer` także na `net472`. Odchylenia: brak. Skorygowane wartości: brak. Decyzje: brak nowych (D10, D11). Artefakty: `artifacts/build_step3.txt`, `artifacts/test_step3.txt`, `artifacts/api_check_step3.txt`, `artifacts/s2_step3.txt`, `artifacts/grep_step3.txt`
 
+4. [ ] **Uwaga o `System.Net.Http` w README.** Zakres: R2-1. Handoff: [`STEP4`](modernizacja-dotnet.STEP4.md)
+
 R. [ ] **Review i podsumowanie.**
    Runda 1: [raport](review/review_r1.md), [scenariusze](review/scenarios_r1.md), drzewo: 8af7a060fe3d4085536e0531fce5f97481802149, werdykt: WYMAGA POPRAWEK, decyzje: D10–D11
+   Runda 2: [raport](review/review_r2.md), [scenariusze](review/scenarios_r2.md), drzewo: 112de515fe99ce27918e05707bd96170c729f2c1, werdykt: GOTOWE, decyzje: D12
 
 <!-- Wpis review pośredniego, w osobnym akapicie po kroku:
 

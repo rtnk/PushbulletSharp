@@ -1,0 +1,48 @@
+$ sh artifacts/offline.sh sh run.sh (serwer 127.0.0.1 + s1.dll, bez sieci; brak ss/lsof, nasłuch z /proc)
+port przed startem:
+port 18765: gniazda LISTEN=[]; należące do PID 0: []
+Sprzątanie: serwer PID 12833
+nasłuch:
+port 18765: gniazda LISTEN=['58652']; należące do PID 12833: ['58652']
+działanie 1
+  handler: POST https://api.pushbullet.com/v2/pushes -> 127.0.0.1:18765
+  OK iden=relay-s1-a type=Note title=zażółć body=b
+działanie 2
+  handler: GET https://api.pushbullet.com/v2/pushes?limit=2 -> 127.0.0.1:18765
+  OK pushe=2 (relay-s1-b,relay-s1-c) Cursor="cur"
+działanie 3
+  handler: POST https://api.pushbullet.com/v2/pushes -> 127.0.0.1:18765
+  WYJĄTEK System.Net.Http.HttpRequestException: 401 Unauthorized - No valid access token provided.
+działanie 4
+  handler: POST https://api.pushbullet.com/v2/pushes -> 127.0.0.1:18765
+  WYJĄTEK System.Net.Http.HttpRequestException: 429 Too Many Requests - You have been ratelimited for making too many requests to the server.
+działanie 5
+  handler: POST https://api.pushbullet.com/v2/pushes -> 127.0.0.1:18765
+  OK iden=relay-s1-d type=Note title=zażółć body=b
+kod programu: 0
+--- log serwera ---
+POST /v2/pushes
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  -> 200
+GET /v2/pushes?limit=2
+  Authorization: Bearer test-token
+  Content-Type: None
+  body: 
+  -> 200
+POST /v2/pushes
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  -> 401
+POST /v2/pushes
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  -> 429
+POST /v2/pushes
+  Authorization: Bearer test-token
+  Content-Type: application/json; charset=utf-8
+  body: {"channel_tag":null,"client_iden":null,"device_iden":null,"email":null,"source_device_iden":null,"type":"note","body":"b","title":"zażółć"}
+  -> 200
